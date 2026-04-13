@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supermarket Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            background: #f8f9fa;
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+
+        .tab:hover {
+            background: #e9ecef;
+        }
+
+        .tab.active {
+            background: white;
+            border-bottom: 3px solid #007bff;
+            color: #007bff;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 30px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            color: white;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+            color: white;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #002c39 0%, #e0a800 100%);
+            color: #212529;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .form-layout {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+
+        .form-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #dee2e6;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: linear-gradient(135deg, #495057 0%, #343a40 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .search-bar input {
+            flex: 1;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-card h3 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .stat-card p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border-left-color: #28a745;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border-left-color: #dc3545;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border-left-color: #17a2b8;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-20 {
+            margin-top: 20px;
+        }
+
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .form-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏪 Supermarket Management System</h1>
+            <p>Complete solution for inventory and sales management</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('products')">Products</button>
+            <button class="tab" onclick="showTab('sales')">Sales</button>
+            <button class="tab" onclick="showTab('reports')">Reports</button>
+        </div>
+
+        <!-- Products Tab -->
+        <div id="products" class="tab-content active">
+            <div class="form-layout">
+                <div class="form-section">
+                    <h2>Product Management</h2>
+                    <div id="productAlert"></div>
+                    
+                    <div class="form-group">
+                        <label for="productId">Product ID:</label>
+                        <input type="number" id="productId" placeholder="Enter Product ID for update/delete">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productName">Product Name:</label>
+                        <input type="text" id="productName" placeholder="Enter product name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="category">Category:</label>
+                        <select id="category">
+                            <option value="">Select category</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Food">Food</option>
+                            <option value="Clothing">Clothing</option>
+                            <option value="Books">Books</option>
+                            <option value="Toys">Toys</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="price">Price ($):</label>
+                        <input type="number" id="price" step="0.01" placeholder="Enter price">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="stock">Stock Quantity:</label>
+                        <input type="number" id="stock" placeholder="Enter stock quantity">
+                    </div>
+                    
+                    <div class="form-group">
+                        <button class="btn btn-success" onclick="addProduct()">Add Product</button>
+                        <button class="btn btn-warning" onclick="updateProduct()">Update Product</button>
+                        <button class="btn btn-danger" onclick="deleteProduct()">Delete Product</button>
+                        <button class="btn btn-info" onclick="clearProductForm()">Clear Form</button>
+                    </div>
+                    
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Search products...">
+                        <button class="btn btn-primary" onclick="searchProducts()">Search</button>
+                        <button class="btn btn-info" onclick="loadProducts()">Show All</button>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table id="productsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sales Tab -->
+        <div id="sales" class="tab-content">
+            <div class="form-layout">
+                <div class="form-section">
+                    <h2>Process Sale</h2>
+                    <div id="saleAlert"></div>
+                    
+                    <div class="form-group">
+                        <label for="saleProductId">Product ID:</label>
+                        <input type="number" id="saleProductId" placeholder="Enter Product ID" onchange="showProductInfo()">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="saleQuantity">Quantity:</label>
+                        <input type="number" id="saleQuantity" placeholder="Enter quantity">
+                    </div>
+                    
+                    <div class="form-group">
+                        <button class="btn btn-success" onclick="processSale()">Process Sale</button>
+                        <button class="btn btn-info" onclick="clearSaleForm()">Clear Form</button>
+                    </div>
+                    
+                    <div class="form-group">
+                        <h3>Product Information</h3>
+                        <div id="productInfo" style="background: white; padding: 15px; border-radius: 8px; min-height: 100px;">
+                            <p style="color: #6c757d;">Enter a Product ID to see details</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <h3 style="padding: 20px;">Recent Sales</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Sale ID</th>
+                                <th>Product</th>
+                                <th>Quantity</th>
+                                <th>Total</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="salesTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports Tab -->
+        <div id="reports" class="tab-content">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3 id="totalProducts">0</h3>
+                    <p>Total Products</p>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%);">
+                    <h3 id="totalStock">0</h3>
+                    <p>Total Stock</p>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #ffc107 0%, #ff6b6b 100%);">
+                    <h3 id="totalRevenue">$0</h3>
+                    <p>Total Revenue</p>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #17a2b8 0%, #6f42c1 100%);">
+                    <h3 id="totalSales">0</h3>
+                    <p>Total Sales</p>
+                </div>
+            </div>
+
+            <div class="form-layout">
+                <div class="table-container">
+                    <h3 style="padding: 20px;">Inventory Report</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Stock</th>
+                                <th>Price</th>
+                                <th>Total Value</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryTableBody">
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="table-container">
+                    <h3 style="padding: 20px;">Sales Report</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Sale ID</th>
+                                <th>Product</th>
+                                <th>Quantity</th>
+                                <th>Total</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="salesReportTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="text-center mt-20">
+                <button class="btn btn-primary" onclick="refreshReports()">Refresh Reports</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data storage (simulating database)
+        let products = [];
+        let sales = [];
+        let nextProductId = 1;
+        let nextSaleId = 1;
+
+        // Initialize with sample data
+        function initializeData() {
+            products = [
+                { id: 1, name: 'Laptop', category: 'Electronics', price: 999.99, stock: 10 },
+                { id: 2, name: 'Apple', category: 'Food', price: 0.99, stock: 100 },
+                { id: 3, name: 'T-Shirt', category: 'Clothing', price: 19.99, stock: 50 },
+                { id: 4, name: 'Python Book', category: 'Books', price: 29.99, stock: 25 },
+                { id: 5, name: 'Toy Car', category: 'Toys', price: 9.99, stock: 30 }
+            ];
+            nextProductId = 6;
+            
+            sales = [
+                { id: 1, productId: 1, productName: 'Laptop', quantity: 2, total: 1999.98, date: new Date().toISOString() },
+                { id: 2, productId: 2, productName: 'Apple', quantity: 10, total: 9.90, date: new Date().toISOString() }
+            ];
+            nextSaleId = 3;
+            
+            loadProducts();
+            loadSales();
+            updateReports();
+        }
+
+        // Tab navigation
+        function showTab(tabName) {
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            tabContents.forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+            
+            if (tabName === 'reports') {
+                updateReports();
+            }
+        }
+
+        // Alert functions
+        function showAlert(elementId, message, type) {
+            const alertDiv = document.getElementById(elementId);
+            alertDiv.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+            setTimeout(() => {
+                alertDiv.innerHTML = '';
+            }, 3000);
+        }
+
+        // Product functions
+        function addProduct() {
+            const name = document.getElementById('productName').value.trim();
+            const category = document.getElementById('category').value;
+            const price = parseFloat(document.getElementById('price').value);
+            const stock = parseInt(document.getElementById('stock').value);
+            
+            if (!name || !category || isNaN(price) || isNaN(stock)) {
+                showAlert('productAlert', 'Please fill all fields with valid values', 'error');
+                return;
+            }
+            
+            const product = {
+                id: nextProductId++,
+                name: name,
+                category: category,
+                price: price,
+                stock: stock
+            };
+            
+            products.push(product);
+            loadProducts();
+            clearProductForm();
+            showAlert('productAlert', `Product '${name}' added successfully!`, 'success');
+        }
+
+        function updateProduct() {
+            const productId = parseInt(document.getElementById('productId').value);
+            const name = document.getElementById('productName').value.trim();
+            const category = document.getElementById('category').value;
+            const price = parseFloat(document.getElementById('price').value);
+            const stock = parseInt(document.getElementById('stock').value);
+            
+            if (!productId) {
+                showAlert('productAlert', 'Please enter a Product ID', 'error');
+                return;
+            }
+            
+            const product = products.find(p => p.id === productId);
+            if (!product) {
+                showAlert('productAlert', 'Product not found', 'error');
+                return;
+            }
+            
+            if (name) product.name = name;
+            if (category) product.category = category;
+            if (!isNaN(price)) product.price = price;
+            if (!isNaN(stock)) product.stock = stock;
+            
+            loadProducts();
+            clearProductForm();
+            showAlert('productAlert', `Product ID ${productId} updated successfully!`, 'success');
+        }
+
+        function deleteProduct() {
+            const productId = parseInt(document.getElementById('productId').value);
+            
+            if (!productId) {
+                showAlert('productAlert', 'Please enter a Product ID', 'error');
+                return;
+            }
+            
+            const index = products.findIndex(p => p.id === productId);
+            if (index === -1) {
+                showAlert('productAlert', 'Product not found', 'error');
+                return;
+            }
+            
+            const productName = products[index].name;
+            products.splice(index, 1);
+            loadProducts();
+            clearProductForm();
+            showAlert('productAlert', `Product '${productName}' deleted successfully!`, 'success');
+        }
+
+        function clearProductForm() {
+            document.getElementById('productId').value = '';
+            document.getElementById('productName').value = '';
+            document.getElementById('category').value = '';
+            document.getElementById('price').value = '';
+            document.getElementById('stock').value = '';
+        }
+
+        function loadProducts() {
+            const tbody = document.getElementById('productsTableBody');
+            tbody.innerHTML = '';
+            
+            products.forEach(product => {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${product.id}</td>
+                    <td>${product.name}</td>
+                    <td>${product.category}</td>
+                    <td>$${product.price.toFixed(2)}</td>
+                    <td>${product.stock}</td>
+                    <td>
+                        <button class="btn btn-info" onclick="editProduct(${product.id})">Edit</button>
+                    </td>
+                `;
+            });
+        }
+
+        function editProduct(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                document.getElementById('productId').value = product.id;
+                document.getElementById('productName').value = product.name;
+                document.getElementById('category').value = product.category;
+                document.getElementById('price').value = product.price;
+                document.getElementById('stock').value = product.stock;
+                
+                // Switch to products tab
+                document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+                document.querySelectorAll('.tab')[0].classList.add('active');
+                document.getElementById('products').classList.add('active');
+            }
+        }
+
+        function searchProducts() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const tbody = document.getElementById('productsTableBody');
+            tbody.innerHTML = '';
+            
+            const filteredProducts = products.filter(product => 
+                product.name.toLowerCase().includes(searchTerm) ||
+                product.category.toLowerCase().includes(searchTerm)
+            );
+            
+            filteredProducts.forEach(product => {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${product.id}</td>
+                    <td>${product.name}</td>
+                    <td>${product.category}</td>
+                    <td>$${product.price.toFixed(2)}</td>
+                    <td>${product.stock}</td>
+                    <td>
+                        <button class="btn btn-info" onclick="editProduct(${product.id})">Edit</button>
+                    </td>
+                `;
+            });
+        }
+
+        // Sales functions
+        function showProductInfo() {
+            const productId = parseInt(document.getElementById('saleProductId').value);
+            const product = products.find(p => p.id === productId);
+            const infoDiv = document.getElementById('productInfo');
+            
+            if (product) {
+                infoDiv.innerHTML = `
+                    <p><strong>Name:</strong> ${product.name}</p>
+                    <p><strong>Category:</strong> ${product.category}</p>
+                    <p><strong>Price:</strong> $${product.price.toFixed(2)}</p>
+                    <p><strong>Available Stock:</strong> ${product.stock}</p>
+                `;
+            } else {
+                infoDiv.innerHTML = '<p style="color: #dc3545;">Product not found</p>';
+            }
+        }
+
+        function processSale() {
+            const productId = parseInt(document.getElementById('saleProductId').value);
+            const quantity = parseInt(document.getElementById('saleQuantity').value);
+            
+            if (!productId || !quantity) {
+                showAlert('saleAlert', 'Please enter Product ID and Quantity', 'error');
+                return;
+            }
+            
+            const product = products.find(p => p.id === productId);
+            if (!product) {
+                showAlert('saleAlert', 'Product not found', 'error');
+                return;
+            }
+            
+            if (product.stock < quantity) {
+                showAlert('saleAlert', `Insufficient stock. Available: ${product.stock}, Requested: ${quantity}`, 'error');
+                return;
+            }
+            
+            const total = product.price * quantity;
+            product.stock -= quantity;
+            
+            const sale = {
+                id: nextSaleId++,
+                productId: productId,
+                productName: product.name,
+                quantity: quantity,
+                total: total,
+                date: new Date().toISOString()
+            };
+            
+            sales.unshift(sale);
+            loadProducts();
+            loadSales();
+            clearSaleForm();
+            showAlert('saleAlert', `Sale processed: ${quantity} x ${product.name} = $${total.toFixed(2)}`, 'success');
+        }
+
+        function clearSaleForm() {
+            document.getElementById('saleProductId').value = '';
+            document.getElementById('saleQuantity').value = '';
+            document.getElementById('productInfo').innerHTML = '<p style="color: #6c757d;">Enter a Product ID to see details</p>';
+        }
+
+        function loadSales() {
+            const tbody = document.getElementById('salesTableBody');
+            tbody.innerHTML = '';
+            
+            sales.slice(0, 10).forEach(sale => {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${sale.id}</td>
+                    <td>${sale.productName}</td>
+                    <td>${sale.quantity}</td>
+                    <td>$${sale.total.toFixed(2)}</td>
+                    <td>${new Date(sale.date).toLocaleDateString()}</td>
+                `;
+            });
+        }
+
+        // Reports functions
+        function updateReports() {
+            // Update statistics
+            const totalProducts = products.length;
+            const totalStock = products.reduce((sum, p) => sum + p.stock, 0);
+            const totalRevenue = sales.reduce((sum, s) => sum + s.total, 0);
+            const totalSalesCount = sales.length;
+            
+            document.getElementById('totalProducts').textContent = totalProducts;
+            document.getElementById('totalStock').textContent = totalStock;
+            document.getElementById('totalRevenue').textContent = `$${totalRevenue.toFixed(2)}`;
+            document.getElementById('totalSales').textContent = totalSalesCount;
+            
+            // Update inventory table
+            const inventoryTbody = document.getElementById('inventoryTableBody');
+            inventoryTbody.innerHTML = '';
+            
+            products.forEach(product => {
+                const totalValue = product.price * product.stock;
+                const row = inventoryTbody.insertRow();
+                row.innerHTML = `
+                    <td>${product.id}</td>
+                    <td>${product.name}</td>
+                    <td>${product.category}</td>
+                    <td>${product.stock}</td>
+                    <td>$${product.price.toFixed(2)}</td>
+                    <td>$${totalValue.toFixed(2)}</td>
+                `;
+            });
+            
+            // Update sales report table
+            const salesReportTbody = document.getElementById('salesReportTableBody');
+            salesReportTbody.innerHTML = '';
+            
+            sales.forEach(sale => {
+                const row = salesReportTbody.insertRow();
+                row.innerHTML = `
+                    <td>${sale.id}</td>
+                    <td>${sale.productName}</td>
+                    <td>${sale.quantity}</td>
+                    <td>$${sale.total.toFixed(2)}</td>
+                    <td>${new Date(sale.date).toLocaleDateString()}</td>
+                `;
+            });
+        }
+
+        function refreshReports() {
+            updateReports();
+            showAlert('productAlert', 'Reports refreshed successfully!', 'info');
+        }
+
+        // Initialize the application
+        window.onload = function() {
+            initializeData();
+        };
+    </script>
+</body>
+</html>
